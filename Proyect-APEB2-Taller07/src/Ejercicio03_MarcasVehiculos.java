@@ -11,7 +11,7 @@ Considerar las siguientes excepciones, no se contabilizan dentro del número de
  * @author José, Paula 
  * @version 1.0
  */
-public class Ejercicio_03 {
+public class Ejercicio03_MarcasVehiculos {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
         //Sintaxis
