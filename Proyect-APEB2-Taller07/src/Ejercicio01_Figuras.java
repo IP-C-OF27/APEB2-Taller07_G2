@@ -31,7 +31,7 @@ public class Ejercicio01_Figuras {
         System.out.print("Ingrese el limite: ");
         lim = tcl.nextInt();
         System.out.println("Figura 1: ");
-        for (int i = 0; i <= lim; i++) {
+        for (int i = 1; i <= lim; i++) {
             for (int j = 1; j <= i; j++) {
                 System.out.print("*");           
             }
