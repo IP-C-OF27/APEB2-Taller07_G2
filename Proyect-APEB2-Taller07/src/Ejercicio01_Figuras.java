@@ -1,8 +1,8 @@
 import java.util.Scanner;
 /**
- * Ejercicio 01: "Con el objetivo practicar el uso del ciclo repetitivo for, se 
- * propone que dado un límite, se presenten las siguientes figuras. Por ejemplo 
- * si el límite es 4:
+ * Ejercicio 01: "Con el objetivo practicar el uso del ciclo repetitivo for, se
+ * propone que dado un límite, se presenten las siguientes figuras. Por ejemplo
+ * si el límite es 4:" 
 Figura 1:
 *
 **
@@ -13,14 +13,14 @@ Figura 2:
     ***
    *****
   *******
-Figura 3:
+ Figura 3:
      *
     ***
    *****
   *******
    *****
     ***
-     *"
+     *
  * @author José Paccha y Paula Aguirre
  * @version 1.0
  */
@@ -33,14 +33,66 @@ public class Ejercicio01_Figuras {
         System.out.println("Figura 1: ");
         for (int i = 1; i <= lim; i++) {
             for (int j = 1; j <= i; j++) {
-                System.out.print("*");           
+                System.out.print("*");
             }
             System.out.println("");
         }
+        System.out.println("Figura 2: ");
+        for (int i = 1; i <= lim; i++) {
+            for (int j = 1; j <= lim - i; j++) {
+                System.out.print(" ");
+            }
+            for (int k = 1; k <= (2 * i) - 1; k++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        System.out.println("Figura 3: ");
+        for (int i = 1; i <= lim; i++) {
+            for (int j = 1; j <= lim - i; j++) {
+                System.out.print(" ");
+            }
+            for (int k = 1; k <= (2 * i) - 1; k++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for (int i = lim - 1; i >= 1; i--) {
+            for (int j = 1; j <= lim - i; j++) {
+                System.out.print(" ");
+            }
+            for (int k = 1; k <= (2 * i) - 1; k++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
     }
 }
-
 /***
  * EVIDENCIA DEL RUN:
- * Pegue aquí la evidencia de la ejecución del .java
+ * run:
+Ingrese el limite: 5
+Figura 1: 
+*
+**
+***
+****
+*****
+Figura 2: 
+    *
+   ***
+  *****
+ *******
+*********
+Figura 3: 
+    *
+   ***
+  *****
+ *******
+*********
+ *******
+  *****
+   ***
+    *
+BUILD SUCCESSFUL (total time: 1 second)
  */
