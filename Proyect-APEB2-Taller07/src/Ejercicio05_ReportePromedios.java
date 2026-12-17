@@ -2,7 +2,8 @@ import java.util.Scanner;
 /**
  * Ejercicio 05: "Dados los siguientes arreglos
 double[] promedios = {10, 10, 9.1, 7, 6.1, 4, 8};
-String[] estudiantes = {"Kimberly Gonzalez", "Mark Hogan", "Teresa Martinez", "Julia Johnson", "Mark Cook", "Jennifer Manning", "Juan Vasquez"};
+String[] estudiantes = {"Kimberly Gonzalez", "Mark Hogan", "Teresa Martinez", 
+* "Julia Johnson", "Mark Cook", "Jennifer Manning", "Juan Vasquez"};
 Genere los datos para el arreglo
 String[] promediosCualitativos = new String[7];
 Promedio Regular son todas las notas >=0 y <= 5.9
