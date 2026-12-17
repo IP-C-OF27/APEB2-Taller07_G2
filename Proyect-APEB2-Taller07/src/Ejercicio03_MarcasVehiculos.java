@@ -31,7 +31,8 @@ public class Ejercicio03_MarcasVehiculos {
             }
             marcas [i] = marca;
         }
-        System.out.println("Ingreso EXITOSO, Las marcas ingresadas son: \n" + Arrays.toString(marcas));       
+        System.out.println("Ingreso EXITOSO, Las marcas ingresadas son: \n" + 
+                Arrays.toString(marcas));       
     }
 }
 /***
