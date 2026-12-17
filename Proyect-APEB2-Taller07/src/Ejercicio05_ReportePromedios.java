@@ -34,10 +34,9 @@ public class Ejercicio05_ReportePromedios {
                 if (promedios[cont] >=6 && promedios[cont] <= 8.9)
                     estado = "BUENO";
                 else 
-                    if (promedios[cont] >=9 && promedios[cont] <= 10.00)
                         estado= "SOBRESALIENTE";  
             promediosCualitativos[cont] = estado;
-            result += cont + ". \t" + estudiantes[cont] + "\t\t Promedio: " + promedios[cont] + "\t\t Promedio cualitativo: " + promediosCualitativos[cont] + "\n";
+            result += (cont+1) + ". \t" + estudiantes[cont] + "\t\t Promedio: " + promedios[cont] + "\t\t Promedio cualitativo: " + promediosCualitativos[cont] + "\n";
         }
         System.out.println(result);
     }
