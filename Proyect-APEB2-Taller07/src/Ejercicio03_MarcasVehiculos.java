@@ -14,40 +14,40 @@ Considerar las siguientes excepciones, no se contabilizan dentro del número de
 public class Ejercicio03_MarcasVehiculos {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
-        //Sintaxis
-        //DECLARACION DEL ARREGLO  INICIALIZACION
-        //tipoArreglo nombArr [] = new tipoArreglo [cantidadValores]
-        int cont=0, lim;
-        System.out.print("Deme el limite: ");
-        lim= tcl.nextInt();
-        String marcas[] = new String [lim];
+        int tamanio=0;
         String marca;
-        while(cont < lim){
+        System.out.print("Deme el limite: ");
+        tamanio= tcl.nextInt();
+        String marcas[] = new String [tamanio];
+        for (int i = 0; i < marcas.length; i++) {
             while (true){
-                System.out.print("Deme la marca: ");
-                marca = tcl.next();
-                if (marca.charAt(0)!= 'A' && marca.charAt(0)!= 'C' && marca.charAt(0)!= 'T'){
+                System.out.print("Ingrese la marca: ");
+                marca=tcl.next();
+                char ini = marca.charAt(0);
+                if (ini != 'A' && ini!= 'C' && ini!= 'T')
                     break;
-                }
+                else 
+                    System.out.println("ERROR en la marca");   
             }
-            marcas [cont]=marca;
-            cont++;
+            marcas [i] = marca;
         }
-        System.out.println("MARCAS INGRESADAS: " + Arrays.toString(marcas));      
+        System.out.println("Ingreso EXITOSO, Las marcas ingresadas son: \n" + Arrays.toString(marcas));       
     }
 }
 /***
  * EVIDENCIA DEL RUN:
  * run:
-Deme el limite: 4
-Deme la marca: Toyota
-Deme la marca: Toyota
-Deme la marca: Chevroleth
-Deme la marca: Ford
-Deme la marca: Mazda
-Deme la marca: Toyota
-Deme la marca: Hyundai
-Deme la marca: Scania
-MARCAS INGRESADAS: [Ford, Mazda, Hyundai, Scania]
-BUILD SUCCESSFUL (total time: 1 minute 49 seconds)
+Deme el limite: 3
+Ingrese la marca: Chevroleth
+ERROR en la marca
+Ingrese la marca: Toyota
+ERROR en la marca
+Ingrese la marca: Ford
+Ingrese la marca: Kia
+Ingrese la marca: Chevroleth
+ERROR en la marca
+Ingrese la marca: Hyundai
+Ingreso EXITOSO, Las marcas ingresadas son: 
+[Ford, Kia, Hyundai]
+BUILD SUCCESSFUL (total time: 26 seconds)
  */
