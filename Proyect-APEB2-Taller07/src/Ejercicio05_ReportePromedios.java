@@ -26,7 +26,9 @@ public class Ejercicio05_ReportePromedios {
         int cont;
         String estado="", result="";
         double[] promedios = {10, 10, 9.1, 7, 6.1, 4, 8};
-        String[] estudiantes = {"Kimberly Gonzalez", "Mark Hogan", "Teresa Martinez", "Julia Johnson", "Mark Cook", "Jennifer Manning", "Juan Vasquez"};
+        String[] estudiantes = {"Kimberly Gonzalez", "Mark Hogan", "Teresa "
+                + "Martinez", "Julia Johnson", "Mark Cook", "Jennifer Manning", 
+                "Juan Vasquez"};
         String[] promediosCualitativos = new String[7];
         for (cont = 0; cont < 7; cont++) {
             if (promedios[cont] >= 0 && promedios[cont] <= 5.9) 
@@ -35,10 +37,11 @@ public class Ejercicio05_ReportePromedios {
                 if (promedios[cont] >=6 && promedios[cont] <= 8.9)
                     estado = "BUENO";
                 else 
-                    if (promedios[cont] >=9 && promedios[cont] <= 10.00)
                         estado= "SOBRESALIENTE";  
             promediosCualitativos[cont] = estado;
-            result += cont + ". \t" + estudiantes[cont] + "\t\t Promedio: " + promedios[cont] + "\t\t Promedio cualitativo: " + promediosCualitativos[cont] + "\n";
+            result += (cont+1) + ". \t" + estudiantes[cont] + "\t\t Promedio: " 
+                    + promedios[cont] + "\t\t Promedio cualitativo: " + 
+                    promediosCualitativos[cont] + "\n";
         }
         System.out.println(result);
     }
