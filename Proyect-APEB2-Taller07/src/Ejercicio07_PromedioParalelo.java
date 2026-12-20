@@ -16,86 +16,83 @@ Estudiante con la calificación mas baja.
 public class Ejercicio07_PromedioParalelo {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
-        int cont, posMayor = 0, posMenor = 0;
-        double promCurso=0; 
-        String[] estudiantes = {"Laura", "Maria", "Carlos", "Paula", "Luis", "Sofia", "Miguel",
-            "Jose", "Pedro", "Carmen", "Diego", "Isabel", "Rocky", "Lucia", "Fernando", "Elena",
-            "Ricardo", "Mateo", "Andres", "Valeria", "Javier", "Camila", "Daniel", "Gabriela"};
-        double[] promedios = {7.85, 8.45, 5.90, 9.35, 7.15, 8.70, 6.40, 9.50, 5.55, 8.10, 7.30,
-            9.05, 6.95, 8.60, 5.75, 7.50, 6.25, 8.90, 7.00, 8.25, 6.60, 8.00, 7.70, 8.15}; 
-        double notaMayor = promedios[0], notaMenor = promedios[0];
-        System.out.println("Estadisticas Paralelo 'C' - PRIMER CICLO");
-        for (cont=0; cont <24; cont ++){
-            promCurso += promedios[cont];
+        int cantEsts=24, arribaprom=0, abajoprom=0, posMayor=1, posPeor=1;
+        double promGeneral=0;
+        double promediosEsts[]= new double [cantEsts]; 
+        for (int i = 0; i < cantEsts; i++) {
+            promediosEsts[i] = Math.random() * 10;
+            promGeneral+=promediosEsts[i]/cantEsts;
         }
-        promCurso = promCurso / 24;
-        System.out.printf("El promedio del paralelo 'C' es: %.2f%n", promCurso);  
-        System.out.println("\nEstudiantes con nota por encima del promedio:");
-        for (cont = 0; cont < 24; cont++) {
-            if (promedios[cont] > promCurso) {
-                System.out.printf("%s\t Nota: %.2f%n", estudiantes[cont], promedios[cont]);
+        double notaMayor = promediosEsts[0], notaMenor = promediosEsts[0];
+        System.out.println("ESTADISTICAS - PARALELO C");
+        System.out.printf("PROMEDIO GENERAL DEL PARALELO: %.2f%n" , promGeneral);
+        System.out.printf("%nESTUDIANTES POR ARRIBA DEL PROMEDIO GENERAL: %.2f%n" , promGeneral);
+        for (int i = 0; i < promediosEsts.length; i++) {
+            if (promediosEsts[i]>promGeneral){
+                System.out.printf("Estudiante (%d): \tNota: %.2f\n", (i + 1), promediosEsts[i]);
+                arribaprom++;
             }
         }
-        System.out.println("\nEstudiantes con nota por debajo del promedio:");
-        for (cont = 0; cont < 24; cont++) {
-            if (promedios[cont] < promCurso) {
-                System.out.printf("%s\t Nota: %.2f%n", estudiantes[cont], promedios[cont]);
+        System.out.println("Hay en total " + arribaprom + " estudiantes por arriba del promedio");
+        System.out.printf("%nESTUDIANTES POR ABAJO DEL PROMEDIO GENERAL: %.2f%n" , promGeneral);
+        for (int i = 0; i < promediosEsts.length; i++) {
+            if (promediosEsts[i]<promGeneral){
+                System.out.printf("Estudiante (%d): \tNota: %.2f\n", (i + 1), promediosEsts[i]);
+                abajoprom++;
             }
         }
-        for (cont = 0; cont < 24; cont++) {
-            if (promedios[cont] > notaMayor) {
-                notaMayor = promedios[cont];
-                posMayor = cont;
+        System.out.println("Hay en total " + abajoprom + " estudiantes por abajo del promedio");
+        for (int i = 0; i < promediosEsts.length; i++) {
+            if (promediosEsts [i]> notaMayor) {
+                notaMayor = promediosEsts[i];
+                posMayor = i+1;
+            }
+            if (promediosEsts[i] < notaMenor) {
+                notaMenor = promediosEsts[i];
+                posPeor = i+1;
             }
         }
-        System.out.println("\nEl estudiante con la mejor calificacion es: \n"+ estudiantes[posMayor] + "\t Nota: " + notaMayor);
-        for (cont = 0; cont < 24; cont++) {
-            if (promedios[cont] < notaMenor) {
-                notaMenor = promedios[cont];
-                posMenor = cont;
-            }
-        }
-        System.out.println("\nEl estudiante con la calificación mas baja es: \n"+ estudiantes[posMenor] + "\t Nota: " + notaMenor);
+        System.out.printf("%nEl estudiante (%d) tiene el mejor promedio \t Nota: %.2f%n", posMayor, notaMayor);
+        System.out.printf("El estudiante (%d) tiene el peor promedio \t Nota: %.2f%n", posPeor, notaMenor);
     }
 }
 /***
  * EVIDENCIA DEL RUN:
- * run:
-Estadisticas Paralelo 'C' - PRIMER CICLO
-El promedio del paralelo 'C' es: 7,62
+run:
+ESTADISTICAS - PARALELO C
+PROMEDIO GENERAL DEL PARALELO: 4,33
 
-Estudiantes con nota por encima del promedio:
-Laura	 Nota: 7,85
-Maria	 Nota: 8,45
-Paula	 Nota: 9,35
-Sofia	 Nota: 8,70
-Jose	 Nota: 9,50
-Carmen	 Nota: 8,10
-Isabel	 Nota: 9,05
-Lucia	 Nota: 8,60
-Mateo	 Nota: 8,90
-Valeria	 Nota: 8,25
-Camila	 Nota: 8,00
-Daniel	 Nota: 7,70
-Gabriela Nota: 8,15
+ESTUDIANTES POR ARRIBA DEL PROMEDIO GENERAL: 4,33
+Estudiante (8): 	Nota: 8,63
+Estudiante (9): 	Nota: 6,87
+Estudiante (11): 	Nota: 8,74
+Estudiante (14): 	Nota: 6,03
+Estudiante (15): 	Nota: 5,95
+Estudiante (16): 	Nota: 8,80
+Estudiante (17): 	Nota: 5,52
+Estudiante (20): 	Nota: 9,23
+Estudiante (23): 	Nota: 7,77
+Estudiante (24): 	Nota: 9,54
+Hay en total 10 estudiantes por arriba del promedio
 
-Estudiantes con nota por debajo del promedio:
-Carlos	 Nota: 5,90
-Luis	 Nota: 7,15
-Miguel	 Nota: 6,40
-Pedro	 Nota: 5,55
-Diego	 Nota: 7,30
-Rocky	 Nota: 6,95
-Fernando Nota: 5,75
-Elena	 Nota: 7,50
-Ricardo	 Nota: 6,25
-Andres	 Nota: 7,00
-Javier	 Nota: 6,60
+ESTUDIANTES POR ABAJO DEL PROMEDIO GENERAL: 4,33
+Estudiante (1): 	Nota: 2,89
+Estudiante (2): 	Nota: 1,52
+Estudiante (3): 	Nota: 2,27
+Estudiante (4): 	Nota: 0,14
+Estudiante (5): 	Nota: 0,27
+Estudiante (6): 	Nota: 1,88
+Estudiante (7): 	Nota: 3,66
+Estudiante (10): 	Nota: 2,76
+Estudiante (12): 	Nota: 0,79
+Estudiante (13): 	Nota: 2,97
+Estudiante (18): 	Nota: 0,46
+Estudiante (19): 	Nota: 1,66
+Estudiante (21): 	Nota: 3,00
+Estudiante (22): 	Nota: 2,65
+Hay en total 14 estudiantes por abajo del promedio
 
-El estudiante con la mejor calificacion es: 
-Jose	 Nota: 9.5
-
-El estudiante con la calificación mas baja es: 
-Pedro	 Nota: 5.55
+El estudiante (24) tiene el mejor promedio 	 Nota: 9,54
+El estudiante (4) tiene el peor promedio 	 Nota: 0,14
 BUILD SUCCESSFUL (total time: 0 seconds)
  */

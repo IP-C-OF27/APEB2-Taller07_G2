@@ -25,7 +25,6 @@ public class Ejercicio04_MediaAritmetica {
         System.out.println("Por abajo de la media "+media+" hay: "+conteoInf);
     }
 }
-
 /***
  * EVIDENCIA DEL RUN:
  * run-single:
